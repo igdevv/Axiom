@@ -1,1 +1,4 @@
-<Solution />
+<Solution>
+  <Project Path="Axiom.Application/Axiom.Application.csproj" />
+  <Project Path="Axiom.Domain/Axiom.Domain.csproj" />
+</Solution>

@@ -1,4 +1,5 @@
 ﻿using Axiom.Domain.Enums;
+using Axiom.Domain.Exceptions;
 
 namespace Axiom.Domain.Entities;
 
@@ -58,7 +59,7 @@ public class ExpenseRequest
     {
         if (Status != ExpenseStatus.Pending)
         {
-            throw new InvalidOperationException("Only pending expenses can be modified.");
+            throw new DomainException("Only pending expenses can be modified.");
         }
     }
 

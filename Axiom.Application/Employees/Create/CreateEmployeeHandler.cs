@@ -1,5 +1,7 @@
-﻿using Axiom.Application.Interfaces;
+﻿using Axiom.Application.Exceptions;
+using Axiom.Application.Interfaces;
 using Axiom.Domain.Entities;
+using Axiom.Domain.Exceptions;
 
 namespace Axiom.Application.Employees.Create;
 
@@ -23,12 +25,12 @@ public class CreateEmployeeHandler
 
         if (department is null)
         {
-            throw new InvalidOperationException("The requested department does not exist.");
+            throw new NotFoundException("The requested department does not exist.");
         }
 
         if (!department.IsActive)
         {
-            throw new InvalidOperationException("The requested department is inactive.");
+            throw new DomainException("The requested department is inactive.");
         }
 
         var employee = new Employee(command.FullName, command.Email, command.DepartmentId);

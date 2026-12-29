@@ -1,4 +1,5 @@
-﻿using Axiom.Application.Interfaces;
+﻿using Axiom.Application.Exceptions;
+using Axiom.Application.Interfaces;
 using Axiom.Domain.Services;
 
 namespace Axiom.Application.Expenses.Approve;
@@ -27,21 +28,21 @@ public class ApproveExpenseHandler
 
         if (expense is null)
         {
-            throw new InvalidOperationException("The requested expense does not exist.");
+            throw new NotFoundException("The requested expense does not exist.");
         }
 
         var employee = await _employeeRepository.GetByIdAsync(expense.EmployeeId, cancellationToken);
 
         if (employee is null)
         {
-            throw new InvalidOperationException("The requested employee does not exist.");
+            throw new NotFoundException("The requested employee does not exist.");
         }
 
         var department = await _departmentRepository.GetByIdAsync(employee.DepartmentId, cancellationToken);
 
         if (department is null)
         {
-            throw new InvalidOperationException("The requested department does not exist.");
+            throw new NotFoundException("The requested department does not exist.");
         }
 
         _approvalService.Approve(expense, employee, department);

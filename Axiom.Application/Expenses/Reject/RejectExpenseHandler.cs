@@ -1,4 +1,5 @@
-﻿using Axiom.Application.Interfaces;
+﻿using Axiom.Application.Exceptions;
+using Axiom.Application.Interfaces;
 
 namespace Axiom.Application.Expenses.Reject;
 
@@ -19,7 +20,7 @@ public class RejectExpenseHandler
 
         if (expense is null)
         {
-            throw new InvalidOperationException("The requested resource does not exist.");
+            throw new NotFoundException("The requested resource does not exist.");
         }
 
         expense.Reject();

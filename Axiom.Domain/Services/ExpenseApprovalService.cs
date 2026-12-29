@@ -1,5 +1,6 @@
 ﻿using Axiom.Domain.Entities;
 using Axiom.Domain.Enums;
+using Axiom.Domain.Exceptions;
 
 namespace Axiom.Domain.Services;
 
@@ -33,7 +34,7 @@ public class ExpenseApprovalService
 
         if (expense.Status != ExpenseStatus.Pending)
         {
-            throw new InvalidOperationException("Only pending expenses can be approved.");
+            throw new DomainException("Only pending expenses can be approved.");
         }
 
         if (expense.Amount > department.AvailableBudget)

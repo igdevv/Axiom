@@ -1,5 +1,7 @@
-﻿using Axiom.Application.Interfaces;
+﻿using Axiom.Application.Exceptions;
+using Axiom.Application.Interfaces;
 using Axiom.Domain.Entities;
+using Axiom.Domain.Exceptions;
 
 namespace Axiom.Application.Expenses.Create;
 
@@ -23,12 +25,12 @@ public class CreateExpenseHandler
 
         if (employee is null)
         {
-            throw new InvalidOperationException("The requested employee does not exist");
+            throw new NotFoundException("The requested employee does not exist");
         }
 
         if (!employee.IsActive)
         {
-            throw new InvalidOperationException("The employee must be active");
+            throw new DomainException("The employee must be active");
         }
 
         var expense = new ExpenseRequest(command.EmployeeId, command.Description, command.Amount);

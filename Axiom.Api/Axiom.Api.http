@@ -1,0 +1,43 @@
+@Axiom.Api_HostAddress = http://localhost:5087
+
+### Create Department
+POST {{Axiom.Api_HostAddress}}/api/departments
+Content-Type: application/json
+
+{
+  "name": "Engineering",
+  "monthlyBudget": 100000
+}
+
+### Get All Departments
+GET {{Axiom.Api_HostAddress}}/api/departments
+Accept: application/json
+
+### Get Department By Id
+GET {{Axiom.Api_HostAddress}}/api/departments/b1eae741-77d6-43ce-99d5-4a881ee660c2
+Accept: application/json
+
+### Get Nonexistent Department
+GET {{Axiom.Api_HostAddress}}/api/departments/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+
+
+
+### Create Employee
+POST {{Axiom.Api_HostAddress}}/api/employees
+Content-Type: application/json
+
+{
+    "fullName": "Ignacio Suero",
+    "email": "ignacio@example.com",
+    "departmentId": "b1eae741-77d6-43ce-99d5-4a881ee660c2"
+}
+
+### Get All Employees
+GET {{Axiom.Api_HostAddress}}/api/employees
+Accept: application/json
+
+### Get Employee By Id
+GET {{Axiom.Api_HostAddress}}/api/employees/b59a0e8b-bf34-47b9-a07d-65b78030f176
+Accept: application/json

@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="Axiom.Api/Axiom.Api.csproj" Id="1cc5408b-6686-43d0-b530-4484a7696a32" />
   <Project Path="Axiom.Application/Axiom.Application.csproj" />
   <Project Path="Axiom.Domain/Axiom.Domain.csproj" />
+  <Project Path="Axiom.Infrastructure/Axiom.Infrastructure.csproj" Id="e28ed5fb-491d-4ea4-b1b6-7c0f3fe7a33c" />
 </Solution>
